@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Studio — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">SmartReels Creator & Admin Studio</h1>
+          <p class="page-subtitle">Upload original educational videos, captions, categories, and mini quiz questions.</p>
+        </div>
+        <a href="/reels.html" class="btn btn-secondary btn-sm">View SmartReels Feed</a>
+      </div>
+
+      <div id="activate-creator-banner" class="card" style="display:none;margin-bottom:20px;">
+        <h3>Enable Educational Creator Access</h3>
+        <p style="color:var(--text-secondary);margin:8px 0 14px;">Activate your creator profile to publish educational reels and attach mini quizzes.</p>
+        <button id="activate-creator-btn" class="btn btn-primary">Activate Creator Profile</button>
+      </div>
+
+      <div id="creator-workspace" style="display:none;">
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Upload Educational Reel</span></div>
+            <form id="reel-upload-form">
+              <div class="form-group">
+                <label class="form-label" for="r-title">Video Title</label>
+                <input id="r-title" class="form-control" type="text" required placeholder="e.g. How TCP 3-Way Handshake Works">
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="r-cat">Educational Category</label>
+                  <select id="r-cat" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="r-diff">Difficulty</label>
+                  <select id="r-diff" class="form-control">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="r-desc">Description</label>
+                <textarea id="r-desc" class="form-control" placeholder="Explain what students will learn..."></textarea>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="r-tags">Hashtags</label>
+                  <input id="r-tags" class="form-control" type="text" placeholder="#networking #tcp #cs">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="r-lang">Language</label>
+                  <select id="r-lang" class="form-control">
+                    <option value="English">English</option>
+                    <option value="Simple English">Simple English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Hinglish">Hinglish</option>
+                    <option value="Marathi">Marathi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="r-captions">Captions / Subtitles Text</label>
+                <textarea id="r-captions" class="form-control" placeholder="Optional transcript/subtitles shown on video..."></textarea>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-group">
+                  <label class="form-label" for="r-video">Video File (MP4, WebM, MOV)</label>
+                  <input id="r-video" class="form-control" type="file" accept=".mp4,.webm,.mov" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="r-thumb">Thumbnail Image (Optional)</label>
+                  <input id="r-thumb" class="form-control" type="file" accept=".png,.jpg,.jpeg,.webp">
+                </div>
+              </div>
+
+              <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);margin-bottom:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong>Attach Mini Quiz Question (Optional)</strong>
+                </div>
+                <input id="rq-q" class="form-control" type="text" placeholder="Question text" style="margin-bottom:8px;">
+                <div class="grid-2" style="gap:8px;">
+                  <input id="rq-a" class="form-control" type="text" placeholder="Option A">
+                  <input id="rq-b" class="form-control" type="text" placeholder="Option B">
+                  <input id="rq-c" class="form-control" type="text" placeholder="Option C">
+                  <input id="rq-d" class="form-control" type="text" placeholder="Option D">
+                </div>
+                <div class="grid-2" style="gap:8px;margin-top:8px;">
+                  <select id="rq-ans" class="form-control">
+                    <option value="A">Correct: A</option>
+                    <option value="B">Correct: B</option>
+                    <option value="C">Correct: C</option>
+                    <option value="D">Correct: D</option>
+                  </select>
+                  <input id="rq-exp" class="form-control" type="text" placeholder="Short explanation">
+                </div>
+              </div>
+
+              <button type="submit" id="r-submit-btn" class="btn btn-primary" style="width:100%;">Publish Educational Reel</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">My Uploaded Reels</span>
+              <span id="creator-stats-badge" class="badge">0 views</span>
+            </div>
+            <div id="creator-reels-list" style="display:grid;gap:12px;max-height:640px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/creator.js"></script>
+</body>
+</html>

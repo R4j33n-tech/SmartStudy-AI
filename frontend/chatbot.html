@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatbot & Languages — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Smart AI Study Chatbot & Explain in My Language</h1>
+          <p class="page-subtitle">Ask questions grounded in your uploaded PDFs or get simple explanations in English, Hindi, Hinglish, or Marathi.</p>
+        </div>
+        <button id="clear-chat-btn" class="btn btn-secondary btn-sm">Clear Chat</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card chat-box">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <select id="chat-material" class="form-control" style="flex:1;min-width:180px;">
+              <option value="">General Study Mode (No PDF selected)</option>
+            </select>
+            <select id="chat-language" class="form-control" style="max-width:170px;">
+              <option value="English">English</option>
+              <option value="Simple English">Simple English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+              <option value="Marathi">Marathi</option>
+            </select>
+          </div>
+
+          <div id="chat-messages" class="chat-messages"></div>
+
+          <div id="follow-ups" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+
+          <form id="chat-form" style="display:flex;gap:10px;">
+            <input id="chat-input" class="form-control" type="text" required placeholder="Ask a question from your study material...">
+            <button type="submit" id="chat-send-btn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Explain in My Language</span>
+            <span class="badge badge-purple">Beginner Friendly</span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:14px;">
+            Enter any difficult concept to receive a Simple Meaning, Real-Life Example, Step-by-Step breakdown, and Quick Summary.
+          </p>
+          <form id="explain-form">
+            <div class="form-group">
+              <label class="form-label" for="exp-concept">Concept or Topic</label>
+              <input id="exp-concept" class="form-control" type="text" required placeholder="e.g. Neural Network Backpropagation">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="exp-language">Explain In</label>
+              <select id="exp-language" class="form-control">
+                <option value="Simple English">Simple English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+                <option value="Marathi">Marathi</option>
+              </select>
+            </div>
+            <button type="submit" id="exp-btn" class="btn btn-primary" style="width:100%;">Explain Clearly</button>
+          </form>
+          <div id="explain-output" style="margin-top:16px;max-height:340px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/chatbot.js"></script>
+</body>
+</html>

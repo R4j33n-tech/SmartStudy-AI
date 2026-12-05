@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">User Profile & Preferences</h1>
+          <p class="page-subtitle">Manage your learning profile, preferred language, daily study goals, and password.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Edit Profile</span></div>
+          <form id="profile-form">
+            <div class="form-group">
+              <label class="form-label" for="p-fullname">Full Name</label>
+              <input id="p-fullname" class="form-control" type="text" required>
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="p-level">Education Level</label>
+                <input id="p-level" class="form-control" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="p-lang">Preferred Language</label>
+                <select id="p-lang" class="form-control">
+                  <option value="English">English</option>
+                  <option value="Simple English">Simple English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Hinglish">Hinglish</option>
+                  <option value="Marathi">Marathi</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-goal">Daily Learning Goal (Minutes)</label>
+              <input id="p-goal" class="form-control" type="number" min="5" max="480" value="30">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="p-bio">Bio</label>
+              <textarea id="p-bio" class="form-control" placeholder="Tell us about your learning goals..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+
+        <div style="display:grid;gap:20px;">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Profile Photo</span></div>
+            <form id="avatar-form" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <input id="avatar-input" class="form-control" type="file" accept=".png,.jpg,.jpeg,.webp" required style="flex:1;">
+              <button type="submit" class="btn btn-secondary btn-sm">Upload Avatar</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><span class="card-title">Change Password</span></div>
+            <form id="pw-form">
+              <div class="form-group">
+                <label class="form-label" for="cp-current">Current Password</label>
+                <input id="cp-current" class="form-control" type="password" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cp-new">New Password (8+ chars)</label>
+                <input id="cp-new" class="form-control" type="password" required minlength="8">
+              </div>
+              <button type="submit" class="btn btn-secondary">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

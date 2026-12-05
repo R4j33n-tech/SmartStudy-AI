@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="card auth-card" style="max-width:520px;">
+      <div style="text-align:center;margin-bottom:22px;">
+        <a href="/" class="brand-icon" style="margin:0 auto 12px;">S</a>
+        <h1 style="font-size:1.55rem;font-weight:800;">Create Your Account</h1>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Learn Smarter, Not Harder.</p>
+      </div>
+
+      <form id="register-form">
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="reg-fullname">Full Name</label>
+            <input id="reg-fullname" class="form-control" type="text" required placeholder="Razeen Khan">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-username">Username</label>
+            <input id="reg-username" class="form-control" type="text" required placeholder="razeen_study">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email Address</label>
+          <input id="reg-email" class="form-control" type="email" required placeholder="student@example.com">
+        </div>
+
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label class="form-label" for="reg-level">Education Level</label>
+            <select id="reg-level" class="form-control">
+              <option value="High School">High School</option>
+              <option value="Undergraduate" selected>Undergraduate</option>
+              <option value="Postgraduate">Postgraduate</option>
+              <option value="Competitive Exams">Competitive Exams</option>
+              <option value="Self-Learner">Self-Learner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-lang">Preferred Language</label>
+            <select id="reg-lang" class="form-control">
+              <option value="English">English</option>
+              <option value="Simple English">Simple English</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Hinglish">Hinglish</option>
+              <option value="Marathi">Marathi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-role">Account Role</label>
+          <select id="reg-role" class="form-control">
+            <option value="student">Student (AI Study Tools + SmartReels)</option>
+            <option value="creator">Educational Creator (Student Tools + Upload Reels)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (minimum 8 characters)</label>
+          <input id="reg-password" class="form-control" type="password" required minlength="8" placeholder="Create a strong password">
+        </div>
+
+        <button type="submit" id="register-submit" class="btn btn-primary" style="width:100%;">Create SmartStudy Account</button>
+      </form>
+
+      <p style="text-align:center;margin-top:20px;color:var(--text-secondary);font-size:0.9rem;">
+        Already have an account? <a href="/login.html" style="color:var(--cyan);font-weight:700;">Login here</a>
+      </p>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

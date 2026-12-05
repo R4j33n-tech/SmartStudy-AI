@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Analytics — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Learning Progress & Analytics</h1>
+          <p class="page-subtitle">Track completed topics, quiz scores, strong & weak subjects, study streak, and revisions.</p>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:22px;">
+        <div class="card stat-card"><div class="stat-label">Topics Completed</div><div class="stat-value" id="p-topics">0</div></div>
+        <div class="card stat-card"><div class="stat-label">Completed Tasks</div><div class="stat-value" id="p-tasks">0</div></div>
+        <div class="card stat-card"><div class="stat-label">Revision Progress</div><div class="stat-value" id="p-revisions">0 / 0</div></div>
+        <div class="card stat-card"><div class="stat-label">Study Streak</div><div class="stat-value" id="p-streak">0d</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Weekly Learning Activity</span></div>
+          <div style="height:260px;"><canvas id="weeklyActivityChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Quiz Score Progression</span></div>
+          <div style="height:260px;"><canvas id="quizTrendChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Subject Performance Breakdown</span></div>
+          <div style="height:260px;"><canvas id="subjectChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Strong vs Focus Subjects</span></div>
+          <div id="subjects-summary" style="display:grid;gap:12px;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/progress.js"></script>
+</body>
+</html>

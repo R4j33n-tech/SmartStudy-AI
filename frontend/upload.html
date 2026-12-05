@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Materials — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">AI Study Material Upload</h1>
+          <p class="page-subtitle">Upload PDF, PPT, PPTX, DOC, or DOCX to extract text and power all AI study tools.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Upload Document</span>
+            <span class="badge">Max 20 MB</span>
+          </div>
+          <form id="upload-form">
+            <div id="drop-zone" class="drop-zone" style="margin-bottom:16px;">
+              <p style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">Drag & drop your study file here</p>
+              <p style="font-size:0.84rem;color:var(--text-secondary);">Supports PDF, PPT, PPTX, DOC, DOCX — or click to browse</p>
+              <input id="file-input" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display:none;">
+            </div>
+
+            <div id="file-preview" style="display:none;padding:12px;border-radius:10px;background:rgba(34,211,238,0.08);border:1px solid var(--border-glow);margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <strong id="preview-name"></strong>
+                  <div id="preview-meta" style="font-size:0.8rem;color:var(--text-secondary);"></div>
+                </div>
+                <button type="button" id="clear-file-btn" class="btn btn-secondary btn-sm">Clear</button>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="mat-title">Material Title</label>
+                <input id="mat-title" class="form-control" type="text" placeholder="e.g. Data Structures Unit 2">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mat-subject">Subject</label>
+                <input id="mat-subject" class="form-control" type="text" placeholder="e.g. Computer Science">
+              </div>
+            </div>
+
+            <div id="upload-progress-wrap" style="display:none;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+                <span>Uploading & extracting text...</span>
+                <span id="upload-pct">0%</span>
+              </div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="upload-bar" style="width:0%;"></div></div>
+            </div>
+
+            <button type="submit" id="upload-submit" class="btn btn-primary" style="width:100%;">Upload & Extract Text</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">How Your Documents Are Used</span>
+            <span class="badge badge-success">Private Storage</span>
+          </div>
+          <ul style="margin-left:18px;color:var(--text-secondary);display:grid;gap:10px;font-size:0.92rem;">
+            <li>Your files are stored privately and accessible only to your authenticated account.</li>
+            <li>Text is automatically extracted from PDFs, PowerPoint slides, and Word files.</li>
+            <li>Use any uploaded material directly in <strong>Smart Notes</strong>, <strong>Flashcards</strong>, <strong>Quizzes</strong>, and the <strong>Grounded AI Chatbot</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Your Uploaded Materials</span>
+          <input id="filter-subject" class="form-control" style="max-width:240px;" type="text" placeholder="Filter by subject...">
+        </div>
+        <div id="materials-list" class="grid-3"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Extracted Text Preview Modal -->
+  <div id="preview-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:760px;">
+      <div class="card-header">
+        <span class="card-title" id="modal-mat-title">Document Preview</span>
+        <button id="close-preview-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <pre id="modal-mat-text" style="white-space:pre-wrap;font-size:0.86rem;color:var(--text-secondary);max-height:60vh;overflow-y:auto;background:rgba(2,6,23,0.7);padding:14px;border-radius:12px;"></pre>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>

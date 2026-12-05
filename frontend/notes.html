@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Smart Notes — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">AI Smart Notes Generator</h1>
+          <p class="page-subtitle">Generate 7 tailored note formats from your uploaded materials or custom text.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Generate Notes</span>
+            <span id="ai-badge" class="badge">Gemini AI</span>
+          </div>
+          <form id="notes-form">
+            <div class="form-group">
+              <label class="form-label" for="note-material">Select Uploaded Study Material (Optional)</label>
+              <select id="note-material" class="form-control">
+                <option value="">-- Or paste custom study text below --</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="note-type">Note Format</label>
+                <select id="note-type" class="form-control">
+                  <option value="short">Short Notes</option>
+                  <option value="detailed">Detailed Notes</option>
+                  <option value="important_points">Important Points</option>
+                  <option value="definitions">Definitions</option>
+                  <option value="examples">Examples</option>
+                  <option value="topic_wise">Topic-Wise Notes</option>
+                  <option value="exam_oriented">Exam-Oriented Notes</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-language">Language</label>
+                <select id="note-language" class="form-control">
+                  <option value="English">English</option>
+                  <option value="Simple English">Simple English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Hinglish">Hinglish</option>
+                  <option value="Marathi">Marathi</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="note-subject">Subject</label>
+                <input id="note-subject" class="form-control" type="text" placeholder="e.g. Operating Systems">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="note-topic">Focus Topic (Optional)</label>
+                <input id="note-topic" class="form-control" type="text" placeholder="e.g. Deadlocks">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="note-youtube-url">YouTube Study Video Link (Optional)</label>
+              <input id="note-youtube-url" class="form-control" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=...">
+              <small style="color:var(--text-secondary);">Public videos only. Private or unlisted videos are not supported.</small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="note-custom-text">Custom Study Text (Optional)</label>
+              <textarea id="note-custom-text" class="form-control" placeholder="Paste chapter text or lecture notes here..."></textarea>
+            </div>
+            <button type="submit" id="gen-notes-btn" class="btn btn-primary" style="width:100%;">Generate Smart Notes</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Search Saved Notes</span>
+            <input id="notes-search" class="form-control" style="max-width:220px;" type="text" placeholder="Search notes...">
+          </div>
+          <div id="notes-list" style="display:grid;gap:12px;max-height:540px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Note Modal -->
+  <div id="edit-note-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="card-header">
+        <span class="card-title">Edit Saved Note</span>
+        <button id="close-edit-note" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="edit-note-form">
+        <input type="hidden" id="edit-note-id">
+        <div class="form-group">
+          <label class="form-label" for="edit-note-title">Title</label>
+          <input id="edit-note-title" class="form-control" type="text" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="edit-note-content">Content (Markdown)</label>
+          <textarea id="edit-note-content" class="form-control" style="min-height:260px;" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/notes.js"></script>
+</body>
+</html>

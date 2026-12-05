@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner & Smart Revision — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">AI Personalized Study Planner & Smart Revision</h1>
+          <p class="page-subtitle">Turn your exam date and subjects into an adaptive daily timetable prioritizing weak topics.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Create Personalized Study Plan</span>
+            <span class="badge">Weak-Topic Aware</span>
+          </div>
+          <form id="plan-form">
+            <div class="form-group">
+              <label class="form-label" for="pl-title">Plan Title</label>
+              <input id="pl-title" class="form-control" type="text" required placeholder="e.g. Semester Final Prep">
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="pl-exam-date">Exam Date</label>
+                <input id="pl-exam-date" class="form-control" type="date" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pl-hours">Daily Study Hours</label>
+                <input id="pl-hours" class="form-control" type="number" step="0.5" min="0.5" max="12" value="2">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pl-subjects">Subjects (comma-separated)</label>
+              <input id="pl-subjects" class="form-control" type="text" required placeholder="Python, Computer Networks, DBMS">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pl-topics">Topics (comma-separated)</label>
+              <input id="pl-topics" class="form-control" type="text" required placeholder="Recursion, TCP/IP, Normalization, SQL Joins">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pl-avail">Preferred Study Availability</label>
+              <input id="pl-avail" class="form-control" type="text" placeholder="e.g. Weekdays 6-8 PM, Weekends Morning">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Generate Study Timetable</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Smart Revision System</span>
+            <span class="badge badge-warning">Prioritized</span>
+          </div>
+          <form id="rev-add-form" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <input id="rev-subject" class="form-control" style="flex:1;min-width:120px;" type="text" placeholder="Subject" required>
+            <input id="rev-topic" class="form-control" style="flex:1.5;min-width:150px;" type="text" placeholder="Topic to revise" required>
+            <select id="rev-priority" class="form-control" style="max-width:120px;">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <button type="submit" class="btn btn-secondary btn-sm">+ Save</button>
+          </form>
+          <div id="revisions-list" style="display:grid;gap:10px;max-height:360px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Your Daily Timetable & Tasks</span>
+          <select id="task-filter" class="form-control" style="max-width:180px;">
+            <option value="all">All Tasks</option>
+            <option value="pending">Pending Only</option>
+            <option value="completed">Completed Only</option>
+          </select>
+        </div>
+        <div id="plans-container" style="display:grid;gap:18px;"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="edit-task-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Edit Study Task</span>
+        <button id="close-task-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="edit-task-form">
+        <input type="hidden" id="et-id">
+        <div class="form-group">
+          <label class="form-label" for="et-topic">Topic</label>
+          <input id="et-topic" class="form-control" type="text" required>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          <div class="form-group">
+            <label class="form-label" for="et-date">Date</label>
+            <input id="et-date" class="form-control" type="date" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="et-mins">Duration (mins)</label>
+            <input id="et-mins" class="form-control" type="number" min="10" max="360" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="et-slot">Time Slot</label>
+          <input id="et-slot" class="form-control" type="text">
+        </div>
+        <button type="submit" class="btn btn-primary">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/planner.js"></script>
+</body>
+</html>

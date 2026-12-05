@@ -139,6 +139,9 @@ def create_app(config_class=Config) -> Flask:
     return app
 
 
+app = create_app()
+
+
 if __name__ == "__main__":
     application = create_app()
     application.run(

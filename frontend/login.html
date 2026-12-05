@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="card auth-card">
+      <div style="text-align:center;margin-bottom:24px;">
+        <a href="/" class="brand-icon" style="margin:0 auto 12px;">S</a>
+        <h1 style="font-size:1.55rem;font-weight:800;">Welcome Back</h1>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Sign in to continue your SmartStudy AI journey</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="identifier">Email or Username</label>
+          <input id="identifier" class="form-control" type="text" required placeholder="student@example.com or username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input id="password" class="form-control" type="password" required placeholder="Enter your password">
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+          <button type="button" id="open-forgot-btn" class="btn btn-secondary btn-sm">Forgot password?</button>
+        </div>
+        <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%;">Login</button>
+      </form>
+
+      <p style="text-align:center;margin-top:20px;color:var(--text-secondary);font-size:0.9rem;">
+        New to SmartStudy AI? <a href="/register.html" style="color:var(--cyan);font-weight:700;">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Forgot / Reset Password Modal -->
+  <div id="forgot-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Reset Password</span>
+        <button id="close-forgot-btn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="forgot-form" style="margin-bottom:20px;">
+        <div class="form-group">
+          <label class="form-label" for="fp-email">Registered Email</label>
+          <input id="fp-email" class="form-control" type="email" required placeholder="you@example.com">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Generate Reset Token</button>
+      </form>
+      <div id="dev-token-box" style="display:none;padding:12px;border-radius:10px;background:rgba(34,211,238,0.1);border:1px solid var(--cyan);margin-bottom:16px;font-size:0.84rem;"></div>
+
+      <form id="reset-form">
+        <div class="form-group">
+          <label class="form-label" for="rp-token">Reset Token</label>
+          <input id="rp-token" class="form-control" type="text" required placeholder="Paste reset token">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="rp-password">New Password (min 8 chars)</label>
+          <input id="rp-password" class="form-control" type="password" required minlength="8">
+        </div>
+        <button type="submit" class="btn btn-secondary" style="width:100%;">Update Password</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

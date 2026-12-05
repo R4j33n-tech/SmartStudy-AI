@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Quiz & Weak Topics — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">AI Quiz Generator & Weak Topic Detector</h1>
+          <p class="page-subtitle">Practice adaptive MCQs, view explanations, and get encouraging topic mastery insights.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Create New Quiz</span>
+            <span class="badge">Easy / Medium / Hard</span>
+          </div>
+          <form id="quiz-gen-form">
+            <div class="form-group">
+              <label class="form-label" for="qz-material">Study Material (Optional)</label>
+              <select id="qz-material" class="form-control">
+                <option value="">-- Or paste topic content below --</option>
+              </select>
+            </div>
+            <div class="grid-3" style="gap:10px;">
+              <div class="form-group">
+                <label class="form-label" for="qz-subject">Subject</label>
+                <input id="qz-subject" class="form-control" type="text" placeholder="e.g. Python">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qz-difficulty">Difficulty</label>
+                <select id="qz-difficulty" class="form-control">
+                  <option value="Easy">Easy</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="qz-count">Questions</label>
+                <input id="qz-count" class="form-control" type="number" min="2" max="15" value="5">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="qz-text">Custom Study Content (Optional)</label>
+              <textarea id="qz-text" class="form-control" placeholder="Paste text to generate quiz questions from..."></textarea>
+            </div>
+            <button type="submit" id="qz-gen-btn" class="btn btn-primary" style="width:100%;">Generate AI Quiz</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Active Quiz Arena</span>
+            <span id="quiz-timer" class="badge badge-warning">Timer: --:--</span>
+          </div>
+          <div id="quiz-arena">
+            <div class="empty-state">Generate a quiz or select one from your Quiz History to start!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Encouraging Weak Topic Insights</span>
+            <span class="badge badge-success">Growth Tracker</span>
+          </div>
+          <div id="weak-topics-panel"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Saved Quizzes & Attempt History</span>
+          </div>
+          <div id="quiz-history-panel" style="display:grid;gap:10px;max-height:420px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/quiz.js"></script>
+</body>
+</html>

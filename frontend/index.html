@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStudy AI — Learn Smarter, Not Harder</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="hero-section">
+    <nav class="hero-nav">
+      <a href="/" class="brand" style="border:none;padding:0;margin:0;">
+        <div class="brand-icon">S</div>
+        <div class="brand-text">
+          <h2>SmartStudy AI</h2>
+          <span>Learn Smarter, Not Harder.</span>
+        </div>
+      </a>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="/login.html" class="btn btn-secondary btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Get Started Free</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <span class="badge" style="margin-bottom:16px;">✨ AI Learning Ecosystem + SmartReels</span>
+        <h1 class="hero-title">
+          Master Any Subject with <span class="gradient-text">AI Precision</span> & Short Educational Reels
+        </h1>
+        <p style="color:var(--text-secondary);font-size:1.06rem;margin-bottom:28px;max-width:560px;">
+          Upload your PDFs, PowerPoints, and Word documents. Instantly generate smart notes, active-recall flashcards, adaptive quizzes, personalized exam study plans, and watch bite-sized technical lessons in SmartReels.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <a href="/register.html" class="btn btn-primary">Create Student Account</a>
+          <a href="/login.html" class="btn btn-secondary">Sign In to Workspace</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:32px;color:var(--text-secondary);font-size:0.88rem;">
+          <span>📄 PDF, PPTX & DOCX Reader</span>
+          <span>🌐 English, Hindi, Hinglish & Marathi</span>
+          <span>🎬 SmartReels Micro-Learning</span>
+        </div>
+      </div>
+
+      <div class="card" style="background:linear-gradient(155deg, rgba(124,58,237,0.16), rgba(15,23,46,0.92));border-color:rgba(34,211,238,0.28);">
+        <div class="card-header">
+          <span class="card-title">Inside Your SmartStudy Workspace</span>
+          <span class="badge badge-purple">All-in-One</span>
+        </div>
+        <div style="display:grid;gap:12px;">
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+            <strong style="color:var(--cyan);">1. AI Document Intelligence</strong>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">7 note styles, flip flashcards, difficulty-graded quizzes, and document-grounded chatbot.</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+            <strong style="color:#c4b5fd;">2. Weak Topic Detector & Smart Revision</strong>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">Encouraging analytics identify focus areas from quiz results and auto-schedule revisions.</p>
+          </div>
+          <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);">
+            <strong style="color:#6ee7b7;">3. SmartReels – Learn While You Scroll</strong>
+            <p style="font-size:0.85rem;color:var(--text-secondary);">AI-personalized educational reels across 14 STEM & career categories with mini quizzes and Learn More.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:64px;">
+      <div class="card">
+        <span class="badge">AI Notes & Flashcards</span>
+        <h3 style="margin:12px 0 8px;">7 Tailored Note Modes</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Short, detailed, important points, definitions, examples, topic-wise, and exam-oriented notes — editable & downloadable.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-purple">Explain in My Language</span>
+        <h3 style="margin:12px 0 8px;">Simple English, Hindi, Hinglish & Marathi</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Understand complex topics with step-by-step explanations and relatable real-life analogies in your comfortable language.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-success">Goal-Focused Reels</span>
+        <h3 style="margin:12px 0 8px;">Mindful Micro-Learning</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;">Track daily learning goals, complete 2–3 question mini quizzes after reels, and turn any reel directly into notes or flashcards.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script>
+    fetch('/api/auth/me').then(r => r.json()).then(d => {
+      if (d.authenticated) window.location.href = '/dashboard.html';
+    }).catch(() => {});
+  </script>
+</body>
+</html>

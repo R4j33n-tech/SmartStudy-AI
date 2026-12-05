@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartReels — Learn While You Scroll</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header" style="margin-bottom:14px;">
+        <div>
+          <h1 class="page-title">SmartReels – Learn While You Scroll</h1>
+          <p class="page-subtitle">Educational micro-lessons personalized by your study activity, searches, and quiz performance.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="learning-goal-pill" class="badge badge-success">Today: 0 / 30m goal</span>
+          <button id="manage-interests-btn" class="btn btn-secondary btn-sm">Manage Interests</button>
+          <a href="/creator.html" class="btn btn-primary btn-sm">+ Upload Reel</a>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center;">
+        <button class="btn btn-primary btn-sm feed-tab" data-feed="for_you">For You</button>
+        <button class="btn btn-secondary btn-sm feed-tab" data-feed="following">Following</button>
+        <button class="btn btn-secondary btn-sm feed-tab" data-feed="trending">Trending</button>
+        <button class="btn btn-secondary btn-sm feed-tab" data-feed="saved">Saved</button>
+        <select id="reel-cat-filter" class="form-control" style="max-width:210px;padding:7px 12px;">
+          <option value="">All 14 Subjects</option>
+        </select>
+        <form id="reel-search-form" style="display:flex;gap:6px;flex:1;min-width:200px;max-width:340px;">
+          <input id="reel-search-input" class="form-control" style="padding:7px 12px;" type="text" placeholder="Search Python, Networks, AI...">
+          <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+        </form>
+      </div>
+
+      <div class="reels-layout">
+        <div id="reels-viewport" class="reels-feed-viewport"></div>
+
+        <aside style="display:grid;gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Recommended Topics</span>
+              <button id="reset-rec-btn" class="btn btn-secondary btn-sm">Reset</button>
+            </div>
+            <div id="rec-topics-pills" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Mindful Learning Tip</span></div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">
+              SmartReels prioritizes educational depth over endless scrolling. Tap <strong>Learn More</strong> on any reel to generate AI notes, flashcards, or take its mini quiz!
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="comments-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Reel Discussion</span>
+        <button id="close-comments-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="comments-list" style="display:grid;gap:10px;max-height:300px;overflow-y:auto;margin-bottom:14px;"></div>
+      <form id="comment-form" style="display:flex;gap:8px;">
+        <input id="comment-input" class="form-control" type="text" required placeholder="Ask a doubt or share a takeaway...">
+        <button type="submit" class="btn btn-primary btn-sm">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mini Quiz Modal -->
+  <div id="reel-quiz-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Reel Mini Quiz</span>
+        <button id="close-reel-quiz" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div id="reel-quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- Learn More Modal -->
+  <div id="learn-more-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:700px;">
+      <div class="card-header">
+        <span class="card-title" id="lm-title">Learn More</span>
+        <button id="close-learn-more" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-primary btn-sm lm-action-btn" data-action="explain">Explain Simply</button>
+        <button class="btn btn-secondary btn-sm lm-action-btn" data-action="notes">Generate Notes</button>
+        <button class="btn btn-secondary btn-sm lm-action-btn" data-action="flashcards">Create Flashcards</button>
+        <button class="btn btn-secondary btn-sm lm-action-btn" data-action="quiz">Attempt AI Quiz</button>
+        <button class="btn btn-secondary btn-sm lm-action-btn" data-action="add_revision">+ Add to Study Planner</button>
+      </div>
+      <div id="lm-output" style="max-height:55vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Manage Interests Modal -->
+  <div id="interests-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span class="card-title">Manage Learning Interests</span>
+        <button id="close-interests-modal" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px;">Select subjects you want SmartReels to prioritize:</p>
+      <div id="interests-checkboxes" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;"></div>
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button id="save-interests-btn" class="btn btn-primary">Save Interests</button>
+        <button id="modal-reset-rec-btn" class="btn btn-danger btn-sm">Reset History</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/reels.js"></script>
+</body>
+</html>

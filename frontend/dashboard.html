@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="welcome-heading">Welcome back!</h1>
+          <p class="page-subtitle" id="profile-meta">Loading your personalized study workspace...</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/upload.html" class="btn btn-primary btn-sm">+ Upload Material</a>
+          <a href="/chatbot.html" class="btn btn-secondary btn-sm">Ask AI Tutor</a>
+          <a href="/reels.html" class="btn btn-secondary btn-sm">Watch SmartReels</a>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom:22px;">
+        <div class="card stat-card">
+          <div class="stat-label">Study Materials</div>
+          <div class="stat-value" id="stat-materials">0</div>
+          <div class="stat-hint">PDF, PPTX & DOCX</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Notes Generated</div>
+          <div class="stat-value" id="stat-notes">0</div>
+          <div class="stat-hint">Saved & editable</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Quizzes Completed</div>
+          <div class="stat-value" id="stat-quizzes">0</div>
+          <div class="stat-hint" id="stat-avg-score">Avg score: 0%</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-label">Study Streak</div>
+          <div class="stat-value" id="stat-streak">0 days</div>
+          <div class="stat-hint" id="stat-goal-hint">Daily goal: 30m</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Learning Progress (Last 7 Days)</span>
+            <a href="/progress.html" class="badge">Full Analytics</a>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;">
+              <span>Today's Learning Goal</span>
+              <span id="daily-goal-text" style="color:var(--cyan);font-weight:700;">0 / 30 mins</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="daily-goal-bar" style="width:0%;"></div>
+            </div>
+          </div>
+          <div style="height:220px;"><canvas id="dashWeeklyChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Quick Actions</span>
+            <span class="badge badge-purple">AI Powered</span>
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <a href="/upload.html" class="card" style="padding:14px;background:rgba(255,255,255,0.03);">
+              <strong style="color:var(--cyan);">📄 Upload & Extract</strong>
+              <p style="font-size:0.8rem;color:var(--text-secondary);">Add PDF, PPTX, or DOCX</p>
+            </a>
+            <a href="/notes.html" class="card" style="padding:14px;background:rgba(255,255,255,0.03);">
+              <strong style="color:#c4b5fd;">📝 Smart Notes</strong>
+              <p style="font-size:0.8rem;color:var(--text-secondary);">7 exam & study formats</p>
+            </a>
+            <a href="/flashcards.html" class="card" style="padding:14px;background:rgba(255,255,255,0.03);">
+              <strong style="color:#6ee7b7;">🃏 Flip Flashcards</strong>
+              <p style="font-size:0.8rem;color:var(--text-secondary);">Active recall & revision</p>
+            </a>
+            <a href="/quiz.html" class="card" style="padding:14px;background:rgba(255,255,255,0.03);">
+              <strong style="color:#fcd34d;">🎯 Take AI Quiz</strong>
+              <p style="font-size:0.8rem;color:var(--text-secondary);">Detect weak topics fast</p>
+            </a>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="form-label">Recommended Learning Topics</div>
+            <div id="recommended-topics" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Upcoming Study Tasks</span>
+            <a href="/planner.html" class="btn btn-secondary btn-sm">Open Planner</a>
+          </div>
+          <div id="upcoming-tasks-list" style="display:grid;gap:10px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Recent Activities</span>
+            <span class="badge">Live</span>
+          </div>
+          <div id="recent-activities-list" style="display:grid;gap:10px;"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ from backend.auth import (
     verify_password,
 )
 from backend.database import db
+from backend.email_service import email_is_configured, send_password_reset_email
 from models.reel_models import CreatorProfile
 from models.user import User
 
@@ -113,6 +114,11 @@ def forgot_password():
     if not email:
         return jsonify({"error": "Email address is required."}), 400
 
+    is_development = current_app.config.get("FLASK_ENV") == "development" or current_app.config.get("TESTING")
+    if not is_development and not email_is_configured(current_app.config):
+        current_app.logger.error("Password reset email is unavailable: SMTP is not configured.")
+        return jsonify({"error": "Password reset email is not configured. Please contact the app owner."}), 503
+
     user = User.query.filter_by(email=email).first()
     response = {
         "message": "If an account exists for that email, a password reset token has been generated."
@@ -124,9 +130,19 @@ def forgot_password():
             datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(minutes=30)
         )
         db.session.commit()
-        if current_app.config.get("FLASK_ENV") == "development" or current_app.config.get("TESTING"):
+        if is_development:
             response["dev_reset_token"] = raw_token
             response["note"] = "Development mode: use this token in the Reset Password form (expires in 30 minutes)."
+        else:
+            try:
+                send_password_reset_email(current_app.config, user.email, raw_token)
+                response["message"] = "If an account exists for that email, a password reset token has been sent."
+            except Exception:
+                current_app.logger.exception("Could not send a password reset email.")
+                user.reset_token = None
+                user.reset_token_expires_at = None
+                db.session.commit()
+                return jsonify({"error": "Could not send the reset email. Please try again later."}), 503
 
     return jsonify(response)
 

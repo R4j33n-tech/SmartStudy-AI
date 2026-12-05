@@ -102,6 +102,7 @@ Edit `.env`:
 - `SECRET_KEY`: Strong random secret key
 - `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE=smartstudy_ai`
 - `GEMINI_API_KEY`: Your Google Gemini API key from Google AI Studio
+- For production password-reset emails, configure `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM`. Use `MAIL_USE_TLS=true` for STARTTLS (usually port 587), or `MAIL_USE_SSL=true` for implicit TLS (usually port 465). Store these only as deployment environment variables, never in Git.
 
 ### 3. MySQL Database Setup
 Ensure MySQL 8.0+ is running (`MySQL80` service on Windows).

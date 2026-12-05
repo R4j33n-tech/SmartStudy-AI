@@ -1,0 +1,68 @@
+import os
+from datetime import timedelta
+from urllib.parse import quote_plus
+from dotenv import load_dotenv
+
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+
+def build_mysql_uri() -> str:
+    """Build SQLAlchemy MySQL URI from environment variables without hardcoding secrets."""
+    explicit_url = os.getenv("DATABASE_URL", "").strip()
+    if explicit_url:
+        return explicit_url
+
+    host = os.getenv("MYSQL_HOST", "localhost")
+    port = os.getenv("MYSQL_PORT", "3306")
+    user = os.getenv("MYSQL_USER", "root")
+    password = quote_plus(os.getenv("MYSQL_PASSWORD", ""))
+    database = os.getenv("MYSQL_DATABASE", "smartstudy_ai")
+    return f"mysql+pymysql://{user}:{password}@{host}:{port}/{database}?charset=utf8mb4"
+
+
+class Config:
+    SECRET_KEY = os.getenv("SECRET_KEY", os.urandom(32).hex())
+    FLASK_ENV = os.getenv("FLASK_ENV", "production")
+
+    SQLALCHEMY_DATABASE_URI = build_mysql_uri()
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 280,
+    }
+
+    # Session security
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    SESSION_COOKIE_SECURE = os.getenv("SESSION_COOKIE_SECURE", "False").lower() == "true"
+    PERMANENT_SESSION_LIFETIME = timedelta(days=7)
+
+    # AI Configuration
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+    GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+
+    # Upload Paths & Limits
+    UPLOAD_ROOT = os.path.join(BASE_DIR, os.getenv("UPLOAD_ROOT", "uploads"))
+    DOCS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "documents")
+    VIDEOS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "videos")
+    THUMBNAILS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "thumbnails")
+    AVATARS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "avatars")
+
+    MAX_DOC_SIZE_BYTES = int(os.getenv("MAX_DOC_SIZE_MB", "20")) * 1024 * 1024
+    MAX_VIDEO_SIZE_BYTES = int(os.getenv("MAX_VIDEO_SIZE_MB", "100")) * 1024 * 1024
+    MAX_CONTENT_LENGTH = max(MAX_DOC_SIZE_BYTES, MAX_VIDEO_SIZE_BYTES) + (2 * 1024 * 1024)
+
+    ALLOWED_DOC_EXTENSIONS = {"pdf", "ppt", "pptx", "doc", "docx"}
+    ALLOWED_VIDEO_EXTENSIONS = {"mp4", "webm", "mov"}
+    ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
+
+    # Rate limiting
+    RATELIMIT_STORAGE_URI = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
+
+
+class TestingConfig(Config):
+    TESTING = True
+    SQLALCHEMY_DATABASE_URI = os.getenv("TEST_DATABASE_URL", "sqlite:///:memory:")
+    SQLALCHEMY_ENGINE_OPTIONS = {}
+    RATELIMIT_ENABLED = False

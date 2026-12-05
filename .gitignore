@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+*.env.local
+*.db
+*.sqlite3
+
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Uploads & Temp Files
+uploads/documents/*
+uploads/videos/*
+uploads/thumbnails/*
+uploads/avatars/*
+!uploads/documents/.gitkeep
+!uploads/videos/.gitkeep
+!uploads/thumbnails/.gitkeep
+!uploads/avatars/.gitkeep
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.venv*/

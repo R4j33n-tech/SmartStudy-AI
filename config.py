@@ -7,11 +7,24 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
-def build_mysql_uri() -> str:
-    """Build SQLAlchemy MySQL URI from environment variables without hardcoding secrets."""
-    explicit_url = os.getenv("DATABASE_URL", "").strip()
+def build_database_uri() -> str:
+    """Resolve the hosted database URL, normalizing provider URLs for SQLAlchemy."""
+    explicit_url = (
+        os.getenv("DATABASE_URL_POOLED", "").strip()
+        or os.getenv("DATABASE_URL", "").strip()
+    )
     if explicit_url:
+        # SQLAlchemy needs an explicit DBAPI for PostgreSQL URLs.
+        if explicit_url.startswith("postgres://"):
+            return "postgresql+psycopg://" + explicit_url[len("postgres://"):]
+        if explicit_url.startswith("postgresql://"):
+            return "postgresql+psycopg://" + explicit_url[len("postgresql://"):]
         return explicit_url
+
+    # Vercel functions cannot reach a MySQL server on the developer's machine.
+    # Fail with an actionable message until a hosted DATABASE_URL is configured.
+    if os.getenv("VERCEL"):
+        raise RuntimeError("DATABASE_URL is required on Vercel. Connect a hosted PostgreSQL or MySQL database.")
 
     host = os.getenv("MYSQL_HOST", "localhost")
     port = os.getenv("MYSQL_PORT", "3306")
@@ -25,12 +38,15 @@ class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", os.urandom(32).hex())
     FLASK_ENV = os.getenv("FLASK_ENV", "production")
 
-    SQLALCHEMY_DATABASE_URI = build_mysql_uri()
+    SQLALCHEMY_DATABASE_URI = build_database_uri()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
         "pool_recycle": 280,
     }
+    if os.getenv("VERCEL"):
+        # Keep each serverless function instance from opening a large local pool.
+        SQLALCHEMY_ENGINE_OPTIONS.update({"pool_size": 1, "max_overflow": 0})
 
     # Session security
     SESSION_COOKIE_HTTPONLY = True

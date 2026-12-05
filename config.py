@@ -43,7 +43,18 @@ class Config:
     GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 
     # Upload Paths & Limits
-    UPLOAD_ROOT = os.path.join(BASE_DIR, os.getenv("UPLOAD_ROOT", "uploads"))
+    upload_root_override = os.getenv("UPLOAD_ROOT", "").strip()
+    if upload_root_override:
+        UPLOAD_ROOT = (
+            upload_root_override
+            if os.path.isabs(upload_root_override)
+            else os.path.join(BASE_DIR, upload_root_override)
+        )
+    elif os.getenv("VERCEL"):
+        # Vercel's deployment bundle is read-only; only /tmp is writable there.
+        UPLOAD_ROOT = "/tmp/smartstudy_ai_uploads"
+    else:
+        UPLOAD_ROOT = os.path.join(BASE_DIR, "uploads")
     DOCS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "documents")
     VIDEOS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "videos")
     THUMBNAILS_UPLOAD_FOLDER = os.path.join(UPLOAD_ROOT, "thumbnails")

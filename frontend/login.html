@@ -45,11 +45,12 @@
         <button id="close-forgot-btn" class="btn btn-secondary btn-sm">Close</button>
       </div>
       <form id="forgot-form" style="margin-bottom:20px;">
+        <p style="color:var(--text-secondary);font-size:0.84rem;margin-bottom:12px;">Enter your registered email. On the live site, use the reset code sent to your inbox. In local development, the code appears here.</p>
         <div class="form-group">
           <label class="form-label" for="fp-email">Registered Email</label>
           <input id="fp-email" class="form-control" type="email" required placeholder="you@example.com">
         </div>
-        <button type="submit" class="btn btn-primary btn-sm">Generate Reset Token</button>
+        <button type="submit" class="btn btn-primary btn-sm">Send Reset Code</button>
       </form>
       <div id="dev-token-box" style="display:none;padding:12px;border-radius:10px;background:rgba(34,211,238,0.1);border:1px solid var(--cyan);margin-bottom:16px;font-size:0.84rem;"></div>
 

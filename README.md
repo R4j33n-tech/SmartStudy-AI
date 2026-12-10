@@ -29,6 +29,7 @@ SmartStudy AI is a full-stack AI-powered personalized learning and educational s
    - Interactive Chart.js charts for weekly study minutes, quiz score progression, subject mastery, and study streaks
 9. **SmartReels – Learn While You Scroll**
    - Vertical educational reel feed across 14 STEM & career categories
+   - Subject-based discovery of public, embeddable YouTube videos when a feed has no creator uploads (requires optional `YOUTUBE_API_KEY`)
    - Multi-signal AI recommendation engine (search history, watch duration, completion, saves, likes, selected interests, mini quiz performance)
    - Likes, saves, comments, creator follow, captions, playback speed, mute/unmute, report, Not Interested, interest reset, **Learn More** AI bridge, **Mini Quizzes**, and **Creator Studio**
 
@@ -102,7 +103,10 @@ Edit `.env`:
 - `SECRET_KEY`: Strong random secret key
 - `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE=smartstudy_ai`
 - `GEMINI_API_KEY`: Your Google Gemini API key from Google AI Studio
+- `YOUTUBE_API_KEY`: Optional Google Cloud API key with YouTube Data API v3 enabled. SmartReels uses it to find public, embeddable short videos for subjects when the selected feed has no uploaded reels. Keep it in deployment environment variables, never in Git.
 - For production password-reset emails, configure `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, and `MAIL_FROM`. Use `MAIL_USE_TLS=true` for STARTTLS (usually port 587), or `MAIL_USE_SSL=true` for implicit TLS (usually port 465). Store these only as deployment environment variables, never in Git.
+
+In local development (`FLASK_ENV=development`), the password reset code is shown in the reset dialog. In production, configure the SMTP variables above so reset codes reach the registered email address.
 
 ### 3. MySQL Database Setup
 Ensure MySQL 8.0+ is running (`MySQL80` service on Windows).

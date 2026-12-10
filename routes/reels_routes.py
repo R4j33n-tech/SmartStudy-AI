@@ -8,9 +8,11 @@ from backend.notes_service import create_ai_flashcards, create_ai_note
 from backend.quiz_service import create_ai_quiz
 from backend.recommendation_service import (
     get_personalized_feed,
+    get_recommended_topics,
     record_interest_signal,
     reset_recommendation_history,
 )
+from backend.youtube_reels_service import ensure_auto_youtube_reels
 from backend.reels_service import (
     add_reel_comment,
     get_or_create_creator_profile,
@@ -49,6 +51,16 @@ def reels_feed():
         search_query=search_query,
         limit=limit,
     )
+    if not result["reels"] and feed_type in ("for_you", "trending"):
+        topics = [category_slug] if category_slug else ([search_query] if search_query else get_recommended_topics(g.user.id)[:2])
+        if ensure_auto_youtube_reels(topics):
+            result = get_personalized_feed(
+                user_id=g.user.id,
+                feed_type=feed_type,
+                category_slug=category_slug,
+                search_query=search_query,
+                limit=limit,
+            )
     return jsonify(result)
 
 

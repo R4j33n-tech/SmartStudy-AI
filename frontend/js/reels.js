@@ -59,17 +59,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       vp.innerHTML = `
         <div class="card empty-state" style="margin-top:40px;">
           <h3>No Educational Reels Found</h3>
-          <p style="margin:8px 0 16px;">Be the first to upload an educational lesson in Creator Studio, or clear filters.</p>
+          <p style="margin:8px 0 16px;">Upload a lesson in Creator Studio, clear filters, or ask the app owner to configure YouTube Data API for automatic subject videos.</p>
           <a href="/creator.html" class="btn btn-primary btn-sm">Open Creator Studio</a>
         </div>
       `;
       return;
     }
 
-    vp.innerHTML = reels.map(r => `
+    vp.innerHTML = reels.map(r => {
+      const youtubeId = r.video_url.match(/^https:\/\/www\.youtube\.com\/embed\/([A-Za-z0-9_-]{11})$/)?.[1];
+      const sourceChannel = (r.description.match(/Source: ([^\n]+)/) || [])[1];
+      return `
       <article class="reel-card" data-reel-id="${r.id}">
-        <video class="reel-video" src="${escapeHtml(r.video_url)}" poster="${escapeHtml(r.thumbnail_url)}"
-          playsinline loop ${isMuted ? 'muted' : ''}></video>
+          ${youtubeId
+            ? `<iframe class="reel-youtube-player" data-src="${escapeHtml(r.video_url)}?autoplay=1&mute=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}" title="${escapeHtml(r.title)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+            : `<video class="reel-video" src="${escapeHtml(r.video_url)}" poster="${escapeHtml(r.thumbnail_url)}" playsinline loop ${isMuted ? 'muted' : ''}></video>`}
         <div class="reel-overlay-gradient"></div>
 
         <div class="reel-top-controls">
@@ -87,7 +91,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         <div class="reel-bottom-info">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong>@${escapeHtml(r.creator?.username || 'educator')}</strong>
+            <strong>${youtubeId ? `YouTube • ${escapeHtml(sourceChannel || 'Education')}` : `@${escapeHtml(r.creator?.username || 'educator')}`}</strong>
             <button class="btn btn-secondary btn-sm follow-btn" data-creator-id="${r.creator_id}" style="padding:3px 9px;font-size:0.74rem;">
               ${r.following_creator ? 'Following' : 'Follow'}
             </button>
@@ -120,7 +124,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           </button>
         </div>
       </article>
-    `).join('');
+    `;
+    }).join('');
 
     bindReelCardEvents(vp);
     setupAutoPlayObserver(vp);
@@ -135,12 +140,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     vp.querySelectorAll('.mute-btn').forEach(btn => btn.addEventListener('click', () => {
       isMuted = !isMuted;
       vp.querySelectorAll('.reel-video').forEach(v => { v.muted = isMuted; });
+      vp.querySelectorAll('.reel-youtube-player').forEach(frame => {
+        frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: isMuted ? 'mute' : 'unMute', args: [] }), 'https://www.youtube.com');
+      });
       vp.querySelectorAll('.mute-btn').forEach(b => { b.textContent = isMuted ? 'Muted' : 'Sound'; });
     }));
 
     vp.querySelectorAll('.speed-btn').forEach(btn => btn.addEventListener('click', () => {
       playbackRate = playbackRate === 1 ? 1.25 : (playbackRate === 1.25 ? 1.5 : 1);
       vp.querySelectorAll('.reel-video').forEach(v => { v.playbackRate = playbackRate; });
+      vp.querySelectorAll('.reel-youtube-player').forEach(frame => {
+        frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [playbackRate] }), 'https://www.youtube.com');
+      });
       vp.querySelectorAll('.speed-btn').forEach(b => { b.textContent = `${playbackRate}x`; });
     }));
 
@@ -197,14 +208,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         const video = entry.target.querySelector('.reel-video');
+        const player = entry.target.querySelector('.reel-youtube-player');
         const id = entry.target.dataset.reelId;
         if (entry.isIntersecting) {
           video?.play().catch(() => {});
+          if (player && !player.src) player.src = player.dataset.src;
           if (!timers.has(id)) {
             timers.set(id, Date.now());
           }
         } else {
           video?.pause();
+          player?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube.com');
           if (timers.has(id)) {
             const watched = Math.round((Date.now() - timers.get(id)) / 1000);
             timers.delete(id);

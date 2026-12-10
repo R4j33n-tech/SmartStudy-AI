@@ -117,7 +117,7 @@ def forgot_password():
     is_development = current_app.config.get("FLASK_ENV") == "development" or current_app.config.get("TESTING")
     if not is_development and not email_is_configured(current_app.config):
         current_app.logger.error("Password reset email is unavailable: SMTP is not configured.")
-        return jsonify({"error": "Password reset email is not configured. Please contact the app owner."}), 503
+        return jsonify({"error": "Password reset email is not configured. The app owner must add SMTP settings in the deployment environment."}), 503
 
     user = User.query.filter_by(email=email).first()
     response = {

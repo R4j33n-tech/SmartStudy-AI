@@ -68,6 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('forgot-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('fp-email').value.trim();
+    const box = document.getElementById('dev-token-box');
+    box.style.display = 'none';
+    box.textContent = '';
+    document.getElementById('rp-token').value = '';
     try {
       const res = await apiFetch('/api/auth/forgot-password', {
         method: 'POST',
@@ -75,11 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
         body: JSON.stringify({ email }),
       });
       showToast(res.message);
-      const box = document.getElementById('dev-token-box');
       if (res.dev_reset_token) {
         box.style.display = 'block';
         box.innerHTML = `<strong>Dev Reset Token:</strong> <code>${window.SmartStudy.escapeHtml(res.dev_reset_token)}</code>`;
         document.getElementById('rp-token').value = res.dev_reset_token;
+      } else {
+        box.style.display = 'block';
+        box.textContent = 'If an account exists for that email, check its inbox for the reset code. The code expires in 30 minutes.';
       }
     } catch (err) {
       showToast(err.message, 'error');

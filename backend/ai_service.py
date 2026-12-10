@@ -41,41 +41,61 @@ def is_ai_configured() -> bool:
     return bool(api_key and api_key != "your_google_gemini_api_key")
 
 
+def _gemini_model_candidates() -> list[str]:
+    primary_model = current_app.config.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+    return list(dict.fromkeys(
+        model for model in (
+            primary_model,
+            "gemini-3.8-flash",
+            "gemini-3.6-flash",
+            "gemini-3.5-flash-lite",
+        ) if model
+    ))
+
+
+def _generate_content_with_fallback(client, contents, config=None, failure_context="Gemini AI request failed") -> str:
+    """Try a backup model when the configured model is missing or temporarily overloaded."""
+    last_exc = None
+    saw_unavailable = False
+    for model in _gemini_model_candidates():
+        try:
+            options = {"model": model, "contents": contents}
+            if config is not None:
+                options["config"] = config
+            response = client.models.generate_content(**options)
+            result = (getattr(response, "text", None) or "").strip()
+            if not result:
+                raise AIServiceError("Gemini returned an empty response. Please try again.", status_code=502)
+            return result
+        except AIServiceError:
+            raise
+        except Exception as exc:
+            last_exc = exc
+            message = str(exc).upper()
+            saw_unavailable = saw_unavailable or "503" in message or "UNAVAILABLE" in message
+            if any(marker in message for marker in ("404", "NOT_FOUND", "503", "UNAVAILABLE")):
+                continue
+            raise AIServiceError(f"{failure_context}: {exc}", status_code=502) from exc
+
+    if saw_unavailable:
+        raise AIServiceError(
+            "Gemini is temporarily overloaded on the available models. Please wait a moment and retry.",
+            status_code=503,
+        ) from last_exc
+    raise AIServiceError(
+        "Gemini could not use the configured model or its backup. Check the model setting and try again.",
+        status_code=502,
+    ) from last_exc
+
+
 def _call_gemini(prompt: str, system_instruction: str | None = None) -> str:
     client = _get_gemini_client()
-    primary_model = current_app.config.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
-    candidates = []
-    for m in (primary_model, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"):
-        if m and m not in candidates:
-            candidates.append(m)
-
     from google.genai import types
     config = types.GenerateContentConfig(
         system_instruction=system_instruction,
         temperature=0.4,
     ) if system_instruction else types.GenerateContentConfig(temperature=0.4)
-
-    last_exc = None
-    for model in candidates:
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=config,
-            )
-            text = (getattr(response, "text", None) or "").strip()
-            if not text:
-                raise AIServiceError("Gemini returned an empty response. Please try again.", status_code=502)
-            return text
-        except AIServiceError:
-            raise
-        except Exception as exc:
-            last_exc = exc
-            if "404" in str(exc) or "NOT_FOUND" in str(exc):
-                continue
-            raise AIServiceError(f"Gemini AI request failed: {exc}", status_code=502) from exc
-
-    raise AIServiceError(f"Gemini AI request failed: {last_exc}", status_code=502) from last_exc
+    return _generate_content_with_fallback(client, prompt, config=config)
 
 
 def _youtube_video_id(video_url: str) -> str:
@@ -120,20 +140,16 @@ Output Language: {language}
 Format cleanly in Markdown with clear headings, bullet points, and bold key terms. Include important definitions, steps, examples, and formulas that are actually explained in the video. Do not invent details. If speech or a section is unclear, say so briefly.
 """
     client = _get_gemini_client()
-    model = current_app.config.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
     try:
         from google.genai import types
-        response = client.models.generate_content(
-            model=model,
-            contents=types.Content(parts=[
+        return _generate_content_with_fallback(
+            client,
+            types.Content(parts=[
                 types.Part(file_data=types.FileData(file_uri=video_url.strip())),
                 types.Part(text=prompt),
             ]),
+            failure_context="Gemini could not process this YouTube video",
         )
-        result = (getattr(response, "text", None) or "").strip()
-        if not result:
-            raise AIServiceError("Gemini returned an empty response. Please try again.", status_code=502)
-        return result
     except AIServiceError:
         raise
     except Exception as exc:

@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <p style="font-weight:700;margin-bottom:10px;">Q${i + 1}. ${escapeHtml(q.question_text)}</p>
             <div style="display:grid;gap:6px;">
               ${['A', 'B', 'C', 'D'].map(opt => `
-                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem;padding:6px 8px;border-radius:8px;background:rgba(6,10,22,0.45);">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:0.9rem;padding:6px 8px;border-radius:8px;background:rgba(214,209,180,0.24);">
                   <input type="radio" name="q_${q.id}" value="${opt}">
                   <span><strong>${opt}.</strong> ${escapeHtml(q.options[opt])}</span>
                 </label>
@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             <div style="font-size:0.82rem;color:var(--text-secondary);margin-top:6px;">
               Your answer: <strong>${escapeHtml(g.selected_option || 'Skipped')}</strong> • Correct: <strong style="color:#6ee7b7;">${escapeHtml(g.correct_option)}</strong>
             </div>
-            <p style="font-size:0.82rem;color:#cbd5e1;margin-top:4px;">${escapeHtml(g.explanation)}</p>
+            <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">${escapeHtml(g.explanation)}</p>
           </div>
         `).join('')}
       </div>

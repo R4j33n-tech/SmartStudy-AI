@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>
           <div style="display:grid;gap:8px;max-height:360px;overflow-y:auto;">
             ${tasks.map(t => `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(6,10,22,0.55);border:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(214,209,180,0.22);border:1px solid var(--border);">
                 <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
                   <input type="checkbox" class="toggle-task-cb" data-id="${t.id}" ${t.is_completed ? 'checked' : ''}>
                   <div style="${t.is_completed ? 'text-decoration:line-through;opacity:0.6;' : ''}">

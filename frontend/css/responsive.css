@@ -38,7 +38,7 @@
     position: sticky;
     top: 0;
     z-index: 45;
-    background: rgba(9, 14, 32, 0.94);
+    background: rgba(248, 246, 238, 0.97);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     padding: 12px 16px;
@@ -85,7 +85,7 @@
     right: 0;
     bottom: 0;
     height: 66px;
-    background: rgba(9, 14, 32, 0.96);
+    background: rgba(248, 246, 238, 0.98);
     backdrop-filter: blur(18px);
     border-top: 1px solid var(--border);
     z-index: 50;
@@ -106,14 +106,14 @@
 
   .mobile-nav-item.active {
     color: var(--cyan);
-    background: rgba(34, 211, 238, 0.1);
+    background: rgba(104, 116, 78, 0.12);
   }
 
   .mobile-drawer {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.85);
+    background: rgba(48, 52, 43, 0.42);
     backdrop-filter: blur(8px);
     z-index: 80;
     padding: 20px;
@@ -126,7 +126,7 @@
   }
 
   .mobile-drawer-panel {
-    background: #0f172e;
+    background: var(--surface-solid);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 18px;

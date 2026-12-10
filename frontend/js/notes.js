@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>
           <span class="badge badge-purple">${escapeHtml(n.note_type.replace(/_/g, ' '))}</span>
         </div>
-        <div style="max-height:190px;overflow-y:auto;padding:10px;border-radius:10px;background:rgba(6,10,22,0.55);margin-bottom:10px;">
+        <div style="max-height:190px;overflow-y:auto;padding:10px;border-radius:10px;background:rgba(214,209,180,0.22);margin-bottom:10px;">
           ${renderMarkdown(n.content)}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;">

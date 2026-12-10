@@ -20,13 +20,13 @@ document.addEventListener('DOMContentLoaded', async () => {
           {
             label: 'Study Minutes',
             data: data.weekly_chart.map(d => d.study_minutes),
-            backgroundColor: 'rgba(124, 58, 237, 0.65)',
+            backgroundColor: 'rgba(75, 86, 61, 0.78)',
             borderRadius: 6,
           },
           {
             label: 'Tasks Completed',
             data: data.weekly_chart.map(d => d.tasks_completed * 15),
-            backgroundColor: 'rgba(34, 211, 238, 0.55)',
+            backgroundColor: 'rgba(154, 161, 123, 0.72)',
             borderRadius: 6,
           },
         ],
@@ -34,10 +34,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        plugins: { legend: { labels: { color: '#5d6252' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-          y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          x: { ticks: { color: '#737767' }, grid: { display: false } },
+          y: { beginAtZero: true, ticks: { color: '#737767' }, grid: { color: 'rgba(85,88,65,0.12)' } },
         },
       },
     });
@@ -50,8 +50,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         datasets: [{
           label: 'Quiz Score (%)',
           data: qHist.length ? qHist.map(q => q.percentage) : [0],
-          borderColor: '#22d3ee',
-          backgroundColor: 'rgba(34, 211, 238, 0.18)',
+          borderColor: '#68744e',
+          backgroundColor: 'rgba(104, 116, 78, 0.2)',
           fill: true,
           tension: 0.35,
         }],
@@ -59,10 +59,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        plugins: { legend: { labels: { color: '#5d6252' } } },
         scales: {
-          x: { ticks: { color: '#94a3b8' } },
-          y: { min: 0, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
+          x: { ticks: { color: '#737767' } },
+          y: { min: 0, max: 100, ticks: { color: '#737767' }, grid: { color: 'rgba(85,88,65,0.12)' } },
         },
       },
     });
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         datasets: [{
           label: 'Accuracy (%)',
           data: subjPerf.length ? subjPerf.map(sp => sp.accuracy) : [0],
-          backgroundColor: subjPerf.map(sp => sp.accuracy >= 80 ? '#10b981' : (sp.accuracy >= 60 ? '#f59e0b' : '#7c3aed')),
+          backgroundColor: subjPerf.map(sp => sp.accuracy >= 80 ? '#637447' : (sp.accuracy >= 60 ? '#a17b45' : '#88916b')),
           borderRadius: 6,
         }],
       },
@@ -83,10 +83,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         indexAxis: 'y',
         responsive: true,
         maintainAspectRatio: false,
-        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        plugins: { legend: { labels: { color: '#5d6252' } } },
         scales: {
-          x: { min: 0, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.1)' } },
-          y: { ticks: { color: '#94a3b8' } },
+          x: { min: 0, max: 100, ticks: { color: '#737767' }, grid: { color: 'rgba(85,88,65,0.12)' } },
+          y: { ticks: { color: '#737767' } },
         },
       },
     });

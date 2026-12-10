@@ -18,6 +18,7 @@
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span id="learning-goal-pill" class="badge badge-success">Today: 0 / 30m goal</span>
           <button id="manage-interests-btn" class="btn btn-secondary btn-sm">Manage Interests</button>
+          <a href="/friends.html" class="btn btn-secondary btn-sm">Friends & Shares</a>
           <a href="/creator.html" class="btn btn-primary btn-sm">+ Upload Reel</a>
         </div>
       </div>
@@ -25,6 +26,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center;">
         <button class="btn btn-primary btn-sm feed-tab" data-feed="for_you">For You</button>
         <button class="btn btn-secondary btn-sm feed-tab" data-feed="following">Following</button>
+        <button class="btn btn-secondary btn-sm feed-tab" data-feed="friends">Friends</button>
         <button class="btn btn-secondary btn-sm feed-tab" data-feed="trending">Trending</button>
         <button class="btn btn-secondary btn-sm feed-tab" data-feed="saved">Saved</button>
         <select id="reel-cat-filter" class="form-control" style="max-width:210px;padding:7px 12px;">
@@ -56,6 +58,23 @@
         </aside>
       </div>
     </main>
+  </div>
+
+  <div id="friend-share-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="card-header">
+        <span class="card-title">Share Reel with a Friend</span>
+        <button id="close-friend-share" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="friend-share-form">
+        <input id="friend-share-reel-id" type="hidden">
+        <div class="form-group">
+          <label class="form-label" for="friend-share-recipient">Friend</label>
+          <select id="friend-share-recipient" class="form-control" required></select>
+        </div>
+        <button type="submit" class="btn btn-primary">Share Reel</button>
+      </form>
+    </div>
   </div>
 
   <!-- Comments Modal -->

@@ -3,6 +3,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const user = await initShell('notes');
   if (!user) return;
 
+  const friendData = await apiFetch('/api/friends').catch(() => ({ friends: [] }));
+  const friendSelect = document.getElementById('share-note-friend');
+  friendSelect.innerHTML = (friendData.friends || []).map(friend =>
+    `<option value="${friend.id}">${escapeHtml(friend.full_name)} (@${escapeHtml(friend.username)})</option>`
+  ).join('');
+
   const params = new URLSearchParams(window.location.search);
   const preselectedMat = params.get('material_id');
   document.getElementById('note-language').value = user.preferred_language || 'English';
@@ -71,6 +77,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button class="btn btn-secondary btn-sm copy-note-btn" data-id="${n.id}">Copy</button>
           <button class="btn btn-secondary btn-sm dl-note-btn" data-id="${n.id}">Download .md</button>
+          <button class="btn btn-secondary btn-sm share-note-btn" data-id="${n.id}">Share</button>
           <button class="btn btn-secondary btn-sm edit-note-btn" data-id="${n.id}">Edit</button>
           <button class="btn btn-danger btn-sm del-note-btn" data-id="${n.id}">Delete</button>
         </div>
@@ -90,6 +97,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       a.download = `${note.title.replace(/[^a-z0-9_-]+/gi, '_')}.md`;
       a.click();
     }));
+    list.querySelectorAll('.share-note-btn').forEach(b => b.addEventListener('click', () => {
+      if (!friendSelect.options.length) {
+        showToast('Add and accept a friend before sharing notes.', 'error');
+        return;
+      }
+      document.getElementById('share-note-id').value = b.dataset.id;
+      document.getElementById('share-note-modal').classList.add('open');
+    }));
     list.querySelectorAll('.edit-note-btn').forEach(b => b.addEventListener('click', () => {
       const note = byId[b.dataset.id];
       document.getElementById('edit-note-id').value = note.id;
@@ -106,6 +121,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('close-edit-note').addEventListener('click', () => {
     document.getElementById('edit-note-modal').classList.remove('open');
+  });
+  document.getElementById('close-share-note').addEventListener('click', () => {
+    document.getElementById('share-note-modal').classList.remove('open');
+  });
+  document.getElementById('share-note-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const result = await apiFetch('/api/shares', {
+        method: 'POST',
+        body: JSON.stringify({
+          recipient_id: Number(friendSelect.value),
+          item_type: 'note',
+          item_id: Number(document.getElementById('share-note-id').value),
+        }),
+      });
+      document.getElementById('share-note-modal').classList.remove('open');
+      showToast(result.message);
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
   });
   document.getElementById('edit-note-form').addEventListener('submit', async (e) => {
     e.preventDefault();

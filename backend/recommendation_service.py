@@ -11,7 +11,9 @@ from models.reel_models import (
     UserFollow,
     UserInterest,
     UserSearchHistory,
+    CreatorProfile,
 )
+from models.social_models import FriendRequest
 
 
 def record_interest_signal(
@@ -123,6 +125,21 @@ def get_personalized_feed(
         if not saved_ids:
             return {"reels": [], "recommended_topics": get_recommended_topics(user_id)}
         base_query = base_query.filter(Reel.id.in_(saved_ids))
+    elif feed_type == "friends":
+        friendships = FriendRequest.query.filter(
+            FriendRequest.status == "accepted",
+            (FriendRequest.requester_id == user_id) | (FriendRequest.recipient_id == user_id),
+        ).all()
+        friend_ids = {
+            row.recipient_id if row.requester_id == user_id else row.requester_id
+            for row in friendships
+        }
+        creator_ids = [
+            profile.id for profile in CreatorProfile.query.filter(CreatorProfile.user_id.in_(friend_ids)).all()
+        ] if friend_ids else []
+        if not creator_ids:
+            return {"reels": [], "recommended_topics": get_recommended_topics(user_id)}
+        base_query = base_query.filter(Reel.creator_id.in_(creator_ids))
 
     candidates = base_query.all()
 

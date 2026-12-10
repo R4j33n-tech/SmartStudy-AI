@@ -26,6 +26,7 @@ from models.reel_models import (
     ReelQuizAttempt,
     UserFollow,
 )
+from models.social_models import FriendRequest, StudyShare
 
 __all__ = [
     "User",
@@ -52,4 +53,6 @@ __all__ = [
     "ReelQuizQuestion",
     "ReelQuizAttempt",
     "UserFollow",
+    "FriendRequest",
+    "StudyShare",
 ]

@@ -157,6 +157,7 @@ window.SmartStudy = (() => {
     { group: 'Plan & Track', id: 'progress', label: 'Progress Analytics', href: '/progress.html', icon: 'bar-chart-2' },
     { group: 'SmartReels', id: 'reels', label: 'SmartReels Feed', href: '/reels.html', icon: 'play-circle' },
     { group: 'SmartReels', id: 'creator', label: 'Creator Studio', href: '/creator.html', icon: 'video' },
+    { group: 'Social', id: 'friends', label: 'Friends & Shares', href: '/friends.html', icon: 'users' },
     { group: 'Account', id: 'profile', label: 'My Profile', href: '/profile.html', icon: 'user' },
   ];
 
@@ -172,6 +173,7 @@ window.SmartStudy = (() => {
     'play-circle': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
   };
 

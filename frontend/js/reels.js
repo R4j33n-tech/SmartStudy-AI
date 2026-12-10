@@ -3,6 +3,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const user = await initShell('reels');
   if (!user) return;
 
+  const friendsData = await apiFetch('/api/friends').catch(() => ({ friends: [] }));
+  const friendDirectory = friendsData.friends || [];
+  document.getElementById('friend-share-recipient').innerHTML = friendDirectory.map(friend =>
+    `<option value="${friend.id}">${escapeHtml(friend.full_name)} (@${escapeHtml(friend.username)})</option>`
+  ).join('');
+
   let currentFeed = 'for_you';
   let currentCategory = '';
   let currentQuery = '';
@@ -102,6 +108,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm learn-more-btn" data-id="${r.id}">✨ Learn More</button>
             ${r.has_quiz ? `<button class="btn btn-secondary btn-sm mini-quiz-btn" data-id="${r.id}">📝 Mini Quiz</button>` : ''}
+            <button class="btn btn-secondary btn-sm share-friend-btn" data-id="${r.id}">Share with Friend</button>
             <button class="btn btn-secondary btn-sm not-int-btn" data-id="${r.id}">Not Interested</button>
           </div>
         </div>
@@ -184,6 +191,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       showToast('Reel link copied!');
     }));
 
+    vp.querySelectorAll('.share-friend-btn').forEach(btn => btn.addEventListener('click', () => {
+      if (!friendDirectory.length) {
+        showToast('Add and accept a friend before sharing reels.', 'error');
+        return;
+      }
+      document.getElementById('friend-share-reel-id').value = btn.dataset.id;
+      document.getElementById('friend-share-modal').classList.add('open');
+    }));
+
     vp.querySelectorAll('.report-btn').forEach(btn => btn.addEventListener('click', async () => {
       const res = await apiFetch(`/api/reels/${btn.dataset.id}/report`, { method: 'POST' });
       showToast(res.message);
@@ -202,6 +218,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     vp.querySelectorAll('.mini-quiz-btn').forEach(btn => btn.addEventListener('click', () => openMiniQuiz(btn.dataset.id)));
     vp.querySelectorAll('.learn-more-btn').forEach(btn => btn.addEventListener('click', () => openLearnMore(btn.dataset.id)));
   }
+
+  document.getElementById('close-friend-share').addEventListener('click', () => {
+    document.getElementById('friend-share-modal').classList.remove('open');
+  });
+  document.getElementById('friend-share-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const result = await apiFetch('/api/shares', {
+        method: 'POST',
+        body: JSON.stringify({
+          recipient_id: Number(document.getElementById('friend-share-recipient').value),
+          item_type: 'reel',
+          item_id: Number(document.getElementById('friend-share-reel-id').value),
+        }),
+      });
+      document.getElementById('friend-share-modal').classList.remove('open');
+      showToast(result.message);
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
 
   function setupAutoPlayObserver(vp) {
     const timers = new Map();

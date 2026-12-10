@@ -32,6 +32,10 @@ SmartStudy AI is a full-stack AI-powered personalized learning and educational s
    - Subject-based discovery of public, embeddable YouTube videos when a feed has no creator uploads (requires optional `YOUTUBE_API_KEY`)
    - Multi-signal AI recommendation engine (search history, watch duration, completion, saves, likes, selected interests, mini quiz performance)
    - Likes, saves, comments, creator follow, captions, playback speed, mute/unmute, report, Not Interested, interest reset, **Learn More** AI bridge, **Mini Quizzes**, and **Creator Studio**
+10. **Study Friends & Sharing**
+   - Send, accept, decline, or cancel friend requests by username
+   - Browse published reels uploaded by accepted friends and privately share saved notes or published reels
+   - Shared notes and reels are visible only while sender and recipient remain friends
 
 ---
 
@@ -58,25 +62,27 @@ SmartStudy-AI/
 │   ├── __init__.py
 │   ├── user.py
 │   ├── study_models.py
-│   └── reel_models.py
+│   ├── reel_models.py
+│   └── social_models.py
 ├── routes/
 │   ├── __init__.py
 │   ├── auth_routes.py
 │   ├── upload_routes.py
 │   ├── study_routes.py
 │   ├── planner_routes.py
-│   └── reels_routes.py
+│   ├── reels_routes.py
+│   └── friend_routes.py
 ├── database/
 │   └── schema.sql
 ├── frontend/
 │   ├── index.html, login.html, register.html, dashboard.html,
 │   │   upload.html, notes.html, flashcards.html, quiz.html,
 │   │   chatbot.html, planner.html, progress.html, reels.html,
-│   │   profile.html, creator.html
+│   │   profile.html, creator.html, friends.html
 │   ├── css/ (style.css, responsive.css)
 │   └── js/  (main.js, auth.js, dashboard.js, upload.js, notes.js,
 │             flashcards.js, quiz.js, chatbot.js, planner.js,
-│             progress.js, reels.js, creator.js, profile.js)
+│             progress.js, reels.js, creator.js, profile.js, friends.js)
 ├── uploads/
 └── tests/
     └── test_backend_modules.py
@@ -110,7 +116,7 @@ In local development (`FLASK_ENV=development`), the password reset code is shown
 
 ### 3. MySQL Database Setup
 Ensure MySQL 8.0+ is running (`MySQL80` service on Windows).
-Option A (Automatic): `app.py` automatically creates the `smartstudy_ai` database, all 24 tables, and seeds the 14 `reel_categories` on startup once valid `MYSQL_*` credentials are configured in `.env`.
+Option A (Automatic): `app.py` automatically creates the `smartstudy_ai` database, all 26 tables, and seeds the 14 `reel_categories` on startup once valid `MYSQL_*` credentials are configured in `.env`.
 Option B (Manual SQL):
 ```powershell
 mysql -u root -p < database/schema.sql

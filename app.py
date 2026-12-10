@@ -114,6 +114,7 @@ def create_app(config_class=Config) -> Flask:
             "reels.html",
             "profile.html",
             "creator.html",
+            "friends.html",
         }
         if filename in safe_pages:
             return send_from_directory(frontend_dir, filename)

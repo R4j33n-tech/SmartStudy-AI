@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friends & Shares — SmartStudy AI</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Friends & Shared Study</h1>
+          <p class="page-subtitle">Connect with classmates, see their reels, and share notes privately with accepted friends.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <section class="card">
+          <div class="card-header"><span class="card-title">Add a Study Friend</span></div>
+          <form id="friend-request-form">
+            <div class="form-group">
+              <label class="form-label" for="friend-username">Student username</label>
+              <input id="friend-username" class="form-control" type="text" maxlength="60" required placeholder="Enter their exact username">
+            </div>
+            <button class="btn btn-primary" type="submit">Send Friend Request</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><span class="card-title">Friend Requests</span></div>
+          <div id="incoming-requests" style="display:grid;gap:10px;"></div>
+          <div id="outgoing-requests" style="display:grid;gap:8px;margin-top:12px;"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-header">
+            <span class="card-title">Your Friends</span>
+            <span id="friend-count" class="badge">0</span>
+          </div>
+          <div id="friends-list" style="display:grid;gap:10px;"></div>
+          <a href="/reels.html" class="btn btn-secondary btn-sm" style="margin-top:14px;">Open Friends Reels</a>
+        </section>
+
+        <section class="card">
+          <div class="card-header"><span class="card-title">Shared With You</span></div>
+          <div id="shared-items" style="display:grid;gap:12px;max-height:720px;overflow-y:auto;"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/friends.js"></script>
+</body>
+</html>

@@ -392,3 +392,36 @@ CREATE TABLE IF NOT EXISTS user_follows (
     CONSTRAINT fk_follows_creator FOREIGN KEY (creator_id) REFERENCES creator_profiles(id) ON DELETE CASCADE,
     UNIQUE KEY uq_user_follow (follower_id, creator_id)
 ) ENGINE=InnoDB;
+
+-- 25. friend_requests
+CREATE TABLE IF NOT EXISTS friend_requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    requester_id INT NOT NULL,
+    recipient_id INT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_friend_requests_requester FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_friend_requests_recipient FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT ck_friend_requests_not_self CHECK (requester_id <> recipient_id),
+    CONSTRAINT ck_friend_requests_status CHECK (status IN ('pending', 'accepted', 'declined')),
+    UNIQUE KEY uq_friend_request_pair (requester_id, recipient_id),
+    INDEX idx_friend_requests_incoming (recipient_id, status),
+    INDEX idx_friend_requests_outgoing (requester_id, status)
+) ENGINE=InnoDB;
+
+-- 26. study_shares
+CREATE TABLE IF NOT EXISTS study_shares (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    recipient_id INT NOT NULL,
+    item_type VARCHAR(10) NOT NULL,
+    item_id INT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_study_shares_sender FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_study_shares_recipient FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT ck_study_shares_item_type CHECK (item_type IN ('note', 'reel')),
+    CONSTRAINT ck_study_shares_not_self CHECK (sender_id <> recipient_id),
+    UNIQUE KEY uq_study_share_item (sender_id, recipient_id, item_type, item_id),
+    INDEX idx_study_shares_inbox (recipient_id, created_at)
+) ENGINE=InnoDB;

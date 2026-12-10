@@ -88,6 +88,24 @@
     </main>
   </div>
 
+  <div id="share-note-modal" class="modal-backdrop">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="card-header">
+        <span class="card-title">Share Note with a Friend</span>
+        <button id="close-share-note" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <form id="share-note-form">
+        <input id="share-note-id" type="hidden">
+        <div class="form-group">
+          <label class="form-label" for="share-note-friend">Friend</label>
+          <select id="share-note-friend" class="form-control" required></select>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:12px;">Only this accepted friend can view the shared note.</p>
+        <button type="submit" class="btn btn-primary">Share Note</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Edit Note Modal -->
   <div id="edit-note-modal" class="modal-backdrop">
     <div class="modal-card" style="max-width:720px;">

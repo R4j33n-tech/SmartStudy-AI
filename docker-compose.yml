@@ -1,0 +1,27 @@
+services:
+  smartstudy:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      DATABASE_URL: sqlite:////data/smartstudy.db
+      UPLOAD_ROOT: /data/uploads
+      FLASK_ENV: production
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - smartstudy_data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+
+volumes:
+  smartstudy_data:

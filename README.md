@@ -139,6 +139,17 @@ Open `http://localhost:5000` in your browser (MySQL schema `smartstudy_ai` and t
 
 ---
 
+## Alibaba Cloud ECS deployment
+
+A small, single-instance free-trial deployment recipe is in
+[`deploy/alibaba-ecs-free-tier.md`](deploy/alibaba-ecs-free-tier.md). It keeps
+SQLite and uploads on a persistent volume to avoid separate paid database and
+storage products. It is intended for demos, not high availability. Check the
+current Alibaba Cloud account eligibility and checkout total before creating
+any resources.
+
+---
+
 ## Testing
 
 Run the modular pytest suite (tests schema, auth/CSRF, document extraction, AI study tools, planner/analytics, and SmartReels recommendations):

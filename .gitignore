@@ -1,8 +1,10 @@
 # Environment & Secrets
 .env
+.env.production
 *.env.local
 *.db
 *.sqlite3
+instance/
 
 # Python & Virtual Environment
 .venv/

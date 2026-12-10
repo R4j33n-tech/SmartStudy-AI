@@ -88,7 +88,7 @@ def test_module1_schema_and_categories(client):
             "reel_categories", "reel_likes", "reel_saves", "reel_comments",
             "reel_views", "user_interests", "user_search_history",
             "reel_quiz_questions", "reel_quiz_attempts", "creator_profiles",
-            "user_follows",
+            "user_follows", "friend_requests", "study_shares",
         }
         assert expected.issubset(tables)
 
@@ -410,8 +410,8 @@ def test_module7_frontend_routes_and_security(client):
         "/", "/index.html", "/login.html", "/register.html", "/dashboard.html",
         "/upload.html", "/notes.html", "/flashcards.html", "/quiz.html",
         "/chatbot.html", "/planner.html", "/progress.html", "/reels.html",
-        "/profile.html", "/creator.html", "/css/style.css", "/css/responsive.css",
-        "/js/main.js", "/js/reels.js",
+        "/profile.html", "/creator.html", "/friends.html", "/css/style.css", "/css/responsive.css",
+        "/js/main.js", "/js/reels.js", "/js/friends.js",
     ]
     for path in pages:
         res = test_client.get(path)
@@ -434,3 +434,112 @@ def test_module7_frontend_routes_and_security(client):
     )
     assert ai_res.status_code == 503
     assert "GEMINI_API_KEY" in ai_res.get_json()["error"]
+
+
+def test_module8_friend_requests_and_study_sharing(client):
+    test_client, app = client
+    csrf_owner, owner = _register_and_login(
+        test_client, "social_creator", "social_creator@example.com", role="creator"
+    )
+
+    from backend.auth import hash_password
+    from models.user import User
+
+    with app.app_context():
+        friend_user = User(
+            full_name="User study_friend",
+            username="study_friend",
+            email="study_friend@example.com",
+            password_hash=hash_password("StrongPassword123"),
+            role="student",
+        )
+        db.session.add(friend_user)
+        db.session.commit()
+        friend_id = friend_user.id
+
+    sent = test_client.post(
+        "/api/friends/requests",
+        headers={"X-CSRF-Token": csrf_owner},
+        json={"username": "study_friend"},
+    )
+    assert sent.status_code == 201
+    assert test_client.get("/api/friends").get_json()["outgoing_requests"][0]["user"]["id"] == friend_id
+
+    test_client.post("/api/auth/logout", headers={"X-CSRF-Token": csrf_owner})
+    friend_login = test_client.post(
+        "/api/auth/login",
+        json={"identifier": "study_friend", "password": "StrongPassword123"},
+    )
+    assert friend_login.status_code == 200
+    csrf_friend = friend_login.get_json()["csrf_token"]
+
+    accepted = test_client.patch(
+        f"/api/friends/requests/{sent.get_json()['request_id']}",
+        headers={"X-CSRF-Token": csrf_friend},
+        json={"action": "accept"},
+    )
+    assert accepted.status_code == 200
+    assert test_client.get("/api/friends").get_json()["friends"][0]["id"] == owner["id"]
+
+    from models.reel_models import CreatorProfile, Reel, ReelCategory
+    from models.study_models import Note
+
+    with app.app_context():
+        profile = CreatorProfile.query.filter_by(user_id=owner["id"]).one()
+        category = ReelCategory.query.filter_by(slug="python-programming").one()
+        note = Note(
+            user_id=owner["id"],
+            title="Python Functions",
+            note_type="short",
+            subject="Python",
+            topic="Functions",
+            language="English",
+            content="Use def to define a Python function.",
+        )
+        reel = Reel(
+            creator_id=profile.id,
+            category_id=category.id,
+            title="Python Functions Reel",
+            description="A short lesson about functions.",
+            video_url="https://example.com/python-functions.mp4",
+            is_published=True,
+        )
+        db.session.add_all([note, reel])
+        db.session.commit()
+        note_id, reel_id = note.id, reel.id
+
+    friend_feed = test_client.get("/api/reels/feed?feed_type=friends").get_json()["reels"]
+    assert any(item["id"] == reel_id for item in friend_feed)
+
+    test_client.post("/api/auth/logout", headers={"X-CSRF-Token": csrf_friend})
+    owner_login = test_client.post(
+        "/api/auth/login",
+        json={"identifier": "social_creator", "password": "StrongPassword123"},
+    )
+    assert owner_login.status_code == 200
+    csrf_owner = owner_login.get_json()["csrf_token"]
+
+    for item_type, item_id in (("note", note_id), ("reel", reel_id)):
+        shared = test_client.post(
+            "/api/shares",
+            headers={"X-CSRF-Token": csrf_owner},
+            json={"recipient_id": friend_id, "item_type": item_type, "item_id": item_id},
+        )
+        assert shared.status_code == 201, shared.get_json()
+
+    test_client.post("/api/auth/logout", headers={"X-CSRF-Token": csrf_owner})
+    friend_login = test_client.post(
+        "/api/auth/login",
+        json={"identifier": "study_friend", "password": "StrongPassword123"},
+    )
+    csrf_friend = friend_login.get_json()["csrf_token"]
+    inbox = test_client.get("/api/shares").get_json()["shares"]
+    assert {item["item_type"] for item in inbox} == {"note", "reel"}
+    assert any(item["item"].get("content") == "Use def to define a Python function." for item in inbox)
+
+    removed = test_client.delete(
+        f"/api/friends/{owner['id']}", headers={"X-CSRF-Token": csrf_friend}
+    )
+    assert removed.status_code == 200
+    assert test_client.get("/api/shares").get_json()["shares"] == []
+    assert test_client.get("/api/reels/feed?feed_type=friends").get_json()["reels"] == []
